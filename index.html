@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LINE Bridge</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    html,body{height:100%;margin:0;font-family:system-ui,Segoe UI,Roboto}
+    .wrap{display:flex;align-items:center;justify-content:center;height:100%;text-align:center}
+  </style>
+</head>
+<body>
+  <div class="wrap"><div><h2>啟動中…</h2><p>請稍候</p></div></div>
+  <script>
+    const LIFF_ID = "填入你的 LIFF_ID";   // 只改這裡
+    const DEST_APP_URL = "https://script.google.com/macros/s/AKfycbxYy80HjcStIHuix7-J2z3eGhgqYnjCiRjIEiYoI6-h6aE9At81mjugpwsMkbr7pzBb/exec"; // 只改這裡(或你的 Glide/PWA 首頁)
+
+    async function main() {
+      await liff.init({ liffId: LIFF_ID });
+      if (!liff.isLoggedIn()) { liff.login(); return; }
+      const p = await liff.getProfile();
+      const qs = new URLSearchParams({ lineId: p.userId, name: p.displayName });
+      location.replace(DEST_APP_URL + "?" + qs.toString());
+    }
+    main();
+  </script>
+</body>
+</html>
